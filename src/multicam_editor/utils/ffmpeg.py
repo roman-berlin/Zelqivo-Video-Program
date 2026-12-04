@@ -18,6 +18,7 @@ from __future__ import annotations
 import logging
 import os
 import subprocess
+import sys
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -117,6 +118,25 @@ def _find_ffmpeg() -> Optional[str]:
             if os.path.isfile(p):
                 _ffmpeg_path = p
                 return _ffmpeg_path
+
+    # 4. macOS: Homebrew or MacPorts (apps started from Finder often have a minimal PATH)
+    if sys.platform == "darwin":
+        found = _macos_tool_path("ffmpeg")
+        if found:
+            _ffmpeg_path = found
+            return _ffmpeg_path
+    return None
+
+
+_MACOS_TOOL_DIRS = ("/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin")
+
+
+def _macos_tool_path(tool: str) -> Optional[str]:
+    """Path of a tool installed by Homebrew (Apple Silicon or Intel) or MacPorts, if any."""
+    for directory in _MACOS_TOOL_DIRS:
+        candidate = os.path.join(directory, tool)
+        if os.path.isfile(candidate):
+            return candidate
     return None
 
 

@@ -6,6 +6,11 @@ duplicate handlers.
 """
 
 import logging
+from pathlib import Path
+
+import pytest
+
+from multicam_editor import logging_setup
 from multicam_editor.logging_setup import configure_logging
 
 
@@ -23,3 +28,26 @@ def test_configure_logging_idempotent() -> None:
     # A second call should leave the handlers unchanged.
     configure_logging()
     assert list(logging.getLogger().handlers) == initial_handlers
+    
+@pytest.mark.parametrize(
+    ("platform", "expected_parts"),
+    [
+        ("darwin", ("Library", "Logs", "Zelqivo")),
+        ("linux", (".zelqivo", "logs")),
+        ("win32", ("AppData", "Local", "Zelqivo", "logs")),
+    ],
+)
+def test_get_log_directory_by_platform(
+    monkeypatch, tmp_path, platform, expected_parts
+):
+    """Each platform should use its expected log directory."""
+    home = tmp_path / "home"
+
+    monkeypatch.setattr(logging_setup.sys, "platform", platform)
+    monkeypatch.setattr(Path, "home", lambda: home)
+    monkeypatch.delenv("LOCALAPPDATA", raising=False)
+
+    actual = logging_setup._get_log_directory()
+    expected = home.joinpath(*expected_parts)
+
+    assert actual == expected

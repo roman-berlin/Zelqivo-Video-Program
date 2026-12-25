@@ -32,21 +32,27 @@ _MAX_LOG_BYTES = 1 * 1024 * 1024  # 1 MB per log file
 _BACKUP_COUNT = 5  # Keep 5 rotated log files
 
 
+
 def _get_log_directory() -> Path:
-    """Return the log directory path, creating it if necessary.
-    
+    """Return the log directory path.
+
     On Windows: %LOCALAPPDATA%/Zelqivo/logs/
-    On other platforms: ~/.zelqivo/logs/
-    
+    On macOS: ~/Library/Logs/Zelqivo/
+    On Linux: ~/.zelqivo/logs/
+
     Returns:
         Path to the log directory.
     """
     if sys.platform == "win32":
         base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
         log_dir = base / "Zelqivo" / "logs"
+    elif sys.platform == "darwin":
+        log_dir = Path.home() / "Library" / "Logs" / "Zelqivo"
     else:
         log_dir = Path.home() / ".zelqivo" / "logs"
+
     return log_dir
+
 
 
 def _create_file_handler() -> logging.Handler | None:

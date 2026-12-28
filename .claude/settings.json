@@ -1,7 +1,6 @@
 {
   "$comment": "Roman's global Claude Code baseline (~/.claude/settings.json). Same contract in every repo: development flows without prompts, production stops for an explicit yes. Repo-specific rules (e.g. Stock-Compass's Supabase project guard) live in each repo's .claude/settings.json and stack on top of this. deny > ask > allow across all scopes.",
   "permissions": {
-    "defaultMode": "acceptEdits",
     "allow": [
       "Bash(npm run:*)",
       "Bash(npm test:*)",
@@ -77,23 +76,51 @@
       "mcp__atlassian__*",
       "mcp__Atlassian__*",
       "mcp__github__*",
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pytest:*)",
+      "Bash(pip:*)",
+      "Bash(pip3:*)",
+      "Bash(uv:*)",
+      "Bash(poetry:*)",
+      "Bash(ruff:*)",
+      "Bash(mypy:*)",
+      "Bash(black:*)",
+      "Bash(bun:*)",
+      "Bash(pnpm:*)",
+      "Bash(yarn:*)",
+      "Bash(make:*)",
+      "Bash(go:*)",
+      "Bash(cargo:*)",
+      "Bash(curl:*)",
+      "Bash(docker compose:*)",
+      "Bash(docker:*)",
+      "Bash(colima:*)",
+      "Bash(sed:*)",
+      "Bash(awk:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(cut:*)",
+      "Bash(tr:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(mv:*)",
+      "Bash(touch:*)",
+      "Bash(chmod:*)",
+      "Bash(env:*)",
+      "Bash(source:*)",
+      "Bash(export:*)",
+      "Bash(echo:*)",
+      "Bash(printf:*)",
+      "Bash(pwd)",
+      "Bash(cd:*)",
       "WebFetch",
       "WebSearch"
     ],
     "ask": [
-      "Bash(gh pr merge:*)",
       "Bash(git push origin main:*)",
       "Bash(git push -u origin main:*)",
-      "Bash(git push origin master:*)",
-      "Bash(supabase functions deploy:*)",
-      "Bash(supabase secrets set:*)",
-      "Bash(supabase secrets unset:*)",
-      "Bash(supabase db push:*)",
-      "Bash(supabase db reset:*)",
-      "Bash(vercel deploy:*)",
-      "mcp__Supabase__deploy_edge_function",
-      "mcp__supabase__deploy_edge_function",
-      "mcp__github__merge_pull_request"
+      "Bash(git push origin master:*)"
     ],
     "deny": [
       "Bash(git push --force origin main:*)",
@@ -115,7 +142,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "mcp__.*",
+        "matcher": "^(Bash|Monitor|mcp__.*)$",
         "hooks": [
           {
             "type": "command",

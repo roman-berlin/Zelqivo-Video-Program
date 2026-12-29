@@ -509,3 +509,16 @@ class TestCustomFfmpegOverride:
         monkeypatch.setattr(ffmpeg, "_custom_ffmpeg_path", lambda: None)
         # Must not raise; discovery continues down the normal chain
         ffmpeg._find_ffmpeg()
+
+
+def test_derive_ffplay_path_preserves_directories() -> None:
+    from multicam_editor.utils.ffmpeg import derive_ffplay_path
+
+    cases = [
+        (r"C:\tools\ffmpeg\bin\ffmpeg.exe", r"C:\tools\ffmpeg\bin\ffplay.exe"),
+        ("/opt/ffmpeg/bin/ffmpeg", "/opt/ffmpeg/bin/ffplay"),
+        ("ffmpeg", "ffplay"),
+        ("ffmpeg.exe", "ffplay.exe"),
+    ]
+    for path, expected in cases:
+        assert derive_ffplay_path(path) == expected

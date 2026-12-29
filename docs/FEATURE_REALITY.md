@@ -50,7 +50,7 @@ This document provides an honest assessment of what actually exists in the codeb
 | **GPU Preflight Check** | ✅ Fully Implemented | `logic/preflight.py` | Yes | Yes | Detects CUDA and Apple MPS; warns if GPU-heavy mode selected without either |
 | **Checkpointing** | ✅ Fully Implemented | `logic/checkpoint.py` | No | Yes | Save/restore pipeline state for crash recovery |
 | **Sync All Button** | 🔲 UI Only | `ui/main_window.py` line 143-149 | Yes (hidden) | Partial | Button hidden; sync moved to Magic Settings |
-| **Audio Preview** | ⚠️ Partially Implemented | `ui/audio_preview_dialog.py` | Yes | Partial | Requires `ffplay`; error handling present but playback fragile |
+| **Audio Preview** | ⚠️ Partially Implemented | `ui/audio_preview_dialog.py` | Yes | Partial | Requires `ffplay`; preview preserves the parent directory of the configured `ffmpeg` path; error handling present but playback fragile |
 | **Waveform View** | ✅ Fully Implemented | `ui/waveform_dialog.py` | Yes | Yes | Visualize audio waveforms for sync verification |
 | **Magic Settings Dialog** | ✅ Fully Implemented | `ui/magic_settings_dialog.py` | Yes | Yes | AI processing options, sync toggle |
 | **Settings Dialog** | ✅ Fully Implemented | `ui/settings_dialog.py` | Yes | Yes | Appearance, log levels, system info |

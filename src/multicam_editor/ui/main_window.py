@@ -1788,7 +1788,9 @@ class MainWindow(QMainWindow):
                 ffplay = "ffplay"
                 ffmpeg = "ffmpeg"
             else:
-                ffplay = ffmpeg_path.replace("ffmpeg.exe", "ffplay.exe").replace("ffmpeg", "ffplay")
+                from multicam_editor.utils.ffmpeg import derive_ffplay_path
+
+                ffplay = derive_ffplay_path(ffmpeg_path)
                 ffmpeg = ffmpeg_path
             
             # Create temp file for mixed audio

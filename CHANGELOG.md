@@ -61,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a hardcoded path, and fail with a clear message pointing at BtbN LGPL builds.
 
 ### Fixed
+- Audio preview now finds ffplay when a parent directory contains `ffmpeg` (#92).
 - GPU preflight now recognizes Apple Silicon acceleration through PyTorch's MPS
   backend instead of incorrectly warning that every Mac has no GPU.
 

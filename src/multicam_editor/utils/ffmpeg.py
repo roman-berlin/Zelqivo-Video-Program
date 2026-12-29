@@ -934,3 +934,12 @@ def build_single_pass_filter_complex_args(
     )
 
     return args, filter_script_path
+
+
+def derive_ffplay_path(ffmpeg_path: str) -> str:
+    """Replace only the executable name, preserving either style of path separator."""
+    start = max(ffmpeg_path.rfind("/"), ffmpeg_path.rfind("\\")) + 1
+    filename = ffmpeg_path[start:]
+    if filename.lower() not in {"ffmpeg", "ffmpeg.exe"}:
+        return ffmpeg_path
+    return ffmpeg_path[:start] + "ffplay" + filename[len("ffmpeg") :]

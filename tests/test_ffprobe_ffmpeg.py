@@ -509,3 +509,33 @@ class TestCustomFfmpegOverride:
         monkeypatch.setattr(ffmpeg, "_custom_ffmpeg_path", lambda: None)
         # Must not raise; discovery continues down the normal chain
         ffmpeg._find_ffmpeg()
+
+
+class TestMacOSToolLocations:
+    """On macOS, Homebrew and MacPorts locations are searched when PATH does not have the tool."""
+
+    @pytest.mark.parametrize("directory", ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"])
+    @pytest.mark.parametrize("tool", ["ffmpeg", "ffprobe"])
+    def test_finds_tool_in_macos_location(self, monkeypatch, tool, directory):
+        import os
+        import sys
+
+        wanted = os.path.join(directory, tool)
+        finder = ffmpeg._find_ffmpeg if tool == "ffmpeg" else ffprobe._find_ffprobe
+        monkeypatch.setattr(sys, "platform", "darwin")
+        monkeypatch.setattr(ffmpeg, "_custom_ffmpeg_path", lambda: None)
+        monkeypatch.setattr(subprocess, "run", MagicMock(side_effect=FileNotFoundError))
+        monkeypatch.setattr(os.path, "isfile", lambda p: p == wanted)
+        assert finder() == wanted
+
+    @pytest.mark.parametrize("tool", ["ffmpeg", "ffprobe"])
+    def test_returns_none_when_no_macos_location_has_the_tool(self, monkeypatch, tool):
+        import os
+        import sys
+
+        finder = ffmpeg._find_ffmpeg if tool == "ffmpeg" else ffprobe._find_ffprobe
+        monkeypatch.setattr(sys, "platform", "darwin")
+        monkeypatch.setattr(ffmpeg, "_custom_ffmpeg_path", lambda: None)
+        monkeypatch.setattr(subprocess, "run", MagicMock(side_effect=FileNotFoundError))
+        monkeypatch.setattr(os.path, "isfile", lambda p: False)
+        assert finder() is None

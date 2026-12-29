@@ -10,6 +10,7 @@ import json
 import logging
 import os
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Dict, Tuple, List
@@ -86,7 +87,7 @@ def _find_ffprobe() -> Optional[str]:
     _ffprobe_checked = True
 
     # 0. Sibling of the user-set custom ffmpeg (Settings dialog)
-    from .ffmpeg import _custom_ffmpeg_path, derive_sibling_tool
+    from .ffmpeg import _custom_ffmpeg_path, _macos_tool_path, derive_sibling_tool
 
     custom_ffmpeg = _custom_ffmpeg_path()
     if custom_ffmpeg:
@@ -138,6 +139,13 @@ def _find_ffprobe() -> Optional[str]:
             if os.path.isfile(p):
                 _ffprobe_path = p
                 return _ffprobe_path
+
+    # 4. macOS: Homebrew or MacPorts (apps started from Finder often have a minimal PATH)
+    if sys.platform == "darwin":
+        found = _macos_tool_path("ffprobe")
+        if found:
+            _ffprobe_path = found
+            return _ffprobe_path
     return None
 
 
